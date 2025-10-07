@@ -1,0 +1,253 @@
+@import "/fonts/fonts.css";
+
+.slick-prev:before,
+.slick-next:before {
+  color: white;
+}
+
+:root {
+  --mdb-font-roboto: "Outfit", sans-serif;
+  --mdb-bg-opacity: 1;
+}
+
+.slick-prev,
+.slick-next {
+  width: 50px;
+  height: 50px;
+  z-index: 1;
+}
+
+.slick-slide img {
+  border: 2px solid transparent;
+  transition: border 0.3s;
+  border-radius: 16px;
+}
+
+.slick-slide img:hover {
+  border: 2px solid #000;
+}
+
+.thumbnail-slider-container {
+  margin-top: 20px;
+}
+
+.slick-thumb {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slick-thumb img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  margin: 0 5px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border 0.3s;
+}
+
+.slick-thumb img:hover,
+.slick-thumb .slick-active img {
+  border: 2px solid #000;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  font-family: "slick";
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0.75;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.slick-prev {
+  left: 25px;
+}
+
+.slick-next {
+  right: 25px;
+}
+
+/* Custoum Text add  */
+
+.posi-rel {
+  position: relative;
+}
+
+
+
+.cusoum-txt {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 70px !important;
+  line-height: 70px;
+  max-width: 70% !important;
+  text-align: center;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .cusoum-txt {
+    position: absolute;
+    top: 50% !important;
+    left: 40% !important;
+  }
+}
+
+@media (min-width:768px) and (max-width: 991px) {
+  .cusoum-txt {
+    position: absolute;
+    top: 55% !important;
+    left: 50% !important;
+  }
+}
+
+@media (min-width:992px) and (max-width: 1024px) {
+  .cusoum-txt {
+    position: absolute;
+    top: 30% !important;
+    left: 30% !important;
+  }
+}
+
+@media (min-width:1025px) and (max-width: 1230px) {
+  .cusoum-txt {
+    position: absolute;
+    top: 35% !important;
+    left: 35% !important;
+  }
+}
+
+@media (min-width:1231px) and (max-width: 1439px) {
+  .cusoum-txt {
+    position: absolute;
+    top: 40% !important;
+    left: 40% !important;
+  }
+}
+
+
+
+@media (min-width:1440px) and (max-width: 2560px) {
+  .cusoum-txt {
+    position: absolute;
+    top: 55% ;
+    left: 50%;
+  }
+}
+.cust-input {
+  border: 1px solid lightgray;
+  border-radius: 6px;
+  width: 50%;
+  height: 90px;
+  padding: 10px 20px;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.font-head {
+  color: #000000;
+  margin: 5px 0px;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.font-family {
+  text-align: center;
+  border: 1px solid lightgray;
+  background-color: white;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  padding: 12px;
+  margin: 5px 0px;
+  border-radius: 8px;
+  color: black;
+  width: 100%;
+}
+
+.yellow-color {
+  background-color: yellow;
+  width: 30px;
+  border-radius: 50%;
+  height: 30px;
+}
+
+.red-color {
+  background-color: red;
+  width: 30px;
+  border-radius: 50%;
+  height: 30px;
+}
+
+.blue-color {
+  background-color: blue;
+  width: 30px;
+  border-radius: 50%;
+  height: 30px;
+}
+
+.grey-color {
+  background-color: green;
+  width: 30px;
+  border-radius: 50%;
+  height: 30px;
+}
+
+.orange-color {
+  background-color: orange;
+  width: 30px;
+  border-radius: 50%;
+  height: 30px;
+}
+
+.color-list li {
+  display: inline-block;
+  margin: 0px 10px 0px 0px;
+}
+
+.newslider .swiper-slide img {
+  margin: 0 auto;
+  height: 250px;
+  background: black;
+  object-fit: contain;
+}
+
+.bg-client {
+  background-color: #dc4c64;
+  background-color: #f02043;
+  padding: 10px 0px;
+  margin-top: 30px;
+}
+
+.client-head {
+  color: #1d3557;
+  font-weight: 600;
+  font-size: 20px;
+  font-family: "RaisonnePro";
+}
+
+.main-head {
+  font-family: "RaisonnePro";
+}
+
+.ow-bg {
+  background-color: #1d3557;
+}
+
+.web-o {
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* New  */

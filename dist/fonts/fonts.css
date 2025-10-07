@@ -1,0 +1,99 @@
+@font-face {
+  font-family: "Sebastrian";
+  src: url("./Sebastrian.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Signature";
+  src: url("./Signature.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Alexa";
+  src: url("./AlexBrush.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "AvantGarde";
+  src: url("./AvantGarde.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Bauhaus";
+  src: url("./Bauhaus.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Dolce Vita";
+  src: url("./DolceVita.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Gruenewald";
+  src: url("./Gruenewald.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Hamillton";
+  src: url("./Hamillton.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Hesterica";
+  src: url("./Hesterica.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Lovelo";
+  src: url("./Lovelo.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "LoveNote";
+  src: url("./LoveNote.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "MARQUEE";
+  src: url("./MarqueeMoon.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "NeonLite";
+  src: url("./NeonLite.woff") format("woff");
+}
+
+@font-face {
+  font-family: "NewCursive";
+  src: url("./NewCursive.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Nickainley";
+  src: url("./Nickainley.woff") format("woff");
+}
+
+@font-face {
+  font-family: "PaperDaisy";
+  src: url("./PaperDaisy.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Quinzey";
+  src: url("./Quinzey.woff") format("woff");
+}
+
+@font-face {
+  font-family: "RedVelvet";
+  src: url("./RedVelvet.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("./Roboto.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "RaisonnePro";
+  src: url("./raisonnepro-bold.static.woff2") format("truetype");
+}

@@ -1,0 +1,153 @@
+body {
+  background: url("https://www.upsieutoc.com/images/2018/12/29/T1pxDim.jpg");
+  padding: 0;
+  margin: 0;
+  font-family: sans-serif;
+}
+
+@keyframes shadow {
+  from {
+    text-shadow: 0 3px 10px rgba(255, 255, 255, 0.3);
+  }
+
+  to {
+    text-shadow: 0 3px 13px rgba(255, 255, 255, 0.9);
+  }
+}
+
+h1 {
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 2rem;
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  animation-name: shadow;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.ws-contact {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  margin: 20px 30px 10px 0;
+  z-index: 9999;
+}
+
+.ws-contact-icon {
+  display: block;
+  margin: 10px 0;
+  position: relative;
+  width: 50px !important;
+  height: 50px !important;
+  line-height: 70px;
+  text-align: center;
+  background: #6bb31e;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.ws-contact-icon:not(:last-child) {
+  transform: translateY(100%);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ws-contact-icon.is-active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.ws-contact-icon.is-active::before {
+  background: url("https://www.upsieutoc.com/images/2018/12/29/0vsz83V.png")
+    no-repeat;
+  background-size: contain;
+  width: 25px;
+  height: 25px;
+}
+
+.ws-contact-icon.call {
+  background: url("../../public/images/whatsapp.png") no-repeat;
+  transition-delay: 250ms;
+  background-size: contain;
+  width: 30px;
+  height: 30px;
+}
+
+.ws-contact-icon.mail {
+  background: url("../../public/images/pintrest.png") no-repeat;
+  transition-delay: 250ms;
+  background-size: contain;
+  width: 30px;
+  height: 30px;
+}
+
+.ws-contact-icon.facebook {
+  background: url("../../public/images/facebook.png") no-repeat;
+  transition-delay: 250ms;
+  background-size: contain;
+  width: 30px;
+}
+
+.ws-contact-icon.message {
+  background: url("../../public/images/instagram.png") no-repeat;
+  transition-delay: 250ms;
+  background-size: contain;
+  width: 30px;
+}
+
+.ws-contact-icon.message::before {
+  background: url("https://www.upsieutoc.com/images/2018/12/29/I6NY3Mi.png")
+    no-repeat;
+  background-size: contain;
+  width: 30px;
+  height: 30px;
+}
+
+.ws-contact-icon.zalo {
+  background: #f1f1f1;
+  transition-delay: 50ms;
+}
+
+.ws-contact-icon.zalo::before {
+  background: url("https://www.upsieutoc.com/images/2018/12/29/Ph1kn8Y.png")
+    no-repeat;
+  background-size: contain;
+  width: 30px;
+  height: 30px;
+}
+
+.ws-contact-icon:hover {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.ws-contact-icon:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ws-contact-icon p {
+  color: #fff;
+  font-size: 14px;
+  font-family: sans-serif;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+p i.fa-coffee {
+  color: #966842;
+}
+
+p i.fa-heart {
+  color: #fe0002;
+}
