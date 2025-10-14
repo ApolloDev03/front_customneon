@@ -20,7 +20,7 @@ function CartPage() {
   useEffect(() => {
     dispatch(getCartTotal());
   }, [cart, dispatch]);
-
+console.log(cart,"carthello=================sdsfhdsfdfu")
   return (
     <>
       <nav className="navbar navbar-expand-lg bg-main">

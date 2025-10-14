@@ -12,9 +12,12 @@ import axios from "axios";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import CustoumDesignBox from "./product_custoum_design.jsx";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../store/cartSlice.jsx";
 
 function Products() {
   const { sectionSlug } = useParams();
+  const dispatch = useDispatch();
 
   // -------------------- State --------------------
   const [displayedProducts, setDisplayedProducts] = useState([]); // products (normalized with __thumb)
@@ -202,8 +205,48 @@ function Products() {
   }, [displayedProducts, sortOrder]);
 
   // -------------------- UI Actions --------------------
+  // const handleAddToCart = (product) => {
+  //   const id = product?.__id ?? getProductId(product);
+  //   setAnimateProduct(id);
+  //   Swal.fire({
+  //     imageUrl: "/images/cart.gif",
+  //     imageWidth: 500,
+  //     imageHeight: 500,
+  //     imageAlt: "Cart Animation",
+  //     background: "transparent",
+  //     timer: 2200,
+  //     showConfirmButton: false,
+  //   });
+  // };
   const handleAddToCart = (product) => {
     const id = product?.__id ?? getProductId(product);
+
+    // build a full product object for the cart
+    const cartItem = {
+      productID: product?.productID ?? id,
+      pID: product?.pID ?? id,
+      pName: product?.pName || "Unnamed Product",
+      pPrice: product?.pPrice || 0,
+      dynamicPrice: product?.pPrice || 0, // or custom logic if dynamic
+      quantity: 1,
+      selectedOptions: product?.selectedOptions || null,
+      FirstImage:
+        Array.isArray(product?.images) && product.images.length > 0
+          ? product.images[0]
+          : product?.__thumb || "/images/no-image-placeholder.png",
+      images: product?.images || [product?.__thumb],
+      pDescription: product?.pDescription || "",
+      pLongdescription: product?.pLongdescription || "",
+      pListPrice: product?.pListPrice || "",
+      pWeight: product?.pWeight || "",
+      sectionName: product?.sectionName || "",
+      sectionSlug: product?.sectionSlug || "",
+    };
+
+    // ✅ Dispatch Redux action
+    dispatch(addToCart(cartItem));
+
+    // 🎉 Success animation
     setAnimateProduct(id);
     Swal.fire({
       imageUrl: "/images/cart.gif",
