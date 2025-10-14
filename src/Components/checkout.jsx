@@ -125,7 +125,8 @@ function Checkout() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true); // Show loading state
+    // setIsLoading(true); // Show loading state
+    console.log(cart, "cartbilling amounthdeeh");
 
     if (formData.paymentGateway === "razorpay") {
       const scriptLoaded = await loadRazorpayScript();
@@ -138,7 +139,6 @@ function Checkout() {
         totalPrice.toString(),
         key
       ).toString();
-
       try {
         const orderData = {
           ordName: formData.fullName,
@@ -166,8 +166,7 @@ function Checkout() {
           const { orderId, razorpayResponce } = response.data;
 
           // Razorpay selected: Open Razorpay checkout
-          const razorpayKey = "rzp_test_Gj5Yx894diUcgX"; // Razorpay Key
-          console.log(razorpayResponce, "razorpayResponce=======");
+          const razorpayKey = "rzp_test_RFaZwPmDz4Ec4O"; 
           const options = {
             key: razorpayKey,
             amount: razorpayResponce.amount,

@@ -12,7 +12,26 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import DeviceDetector from "device-detector-js";
 import downarrow from "../../../public/images/down-arrow.png";
-
+const COLORS = [
+  { name: "Warm White", rgba: "rgba(255, 255, 224, 1)" },
+  { name: "White", rgba: "rgba(225, 227, 230, 1)" },
+  { name: "Lemon Yellow", rgba: "rgba(255, 255, 102, 1)" },
+  { name: "Golden Yellow", rgba: "rgba(255, 223, 0, 1)" },
+  { name: "Orange", rgba: "rgba(255, 165, 0, 1)" },
+  { name: "Light Red", rgba: "rgba(255, 102, 102, 1)" },
+  { name: "Red", rgba: "rgba(255, 0, 0, 1)" },
+  { name: "Pink", rgba: "rgba(255, 192, 203, 1)" },
+  { name: "Cotton Candy", rgba: "rgba(255, 182, 193, 1)" },
+  { name: "Deep Pink", rgba: "rgba(255, 20, 147, 1)" },
+  { name: "Purple", rgba: "rgba(128, 0, 128, 1)" },
+  { name: "Deep Blue", rgba: "rgba(0, 0, 139, 1)" },
+  { name: "Electric Blue", rgba: "rgba(125, 249, 255, 1)" },
+  { name: "Ice Blue", rgba: "rgba(173, 216, 230, 1)" },
+  { name: "Tropical Blue", rgba: "rgba(0, 206, 209, 1)" },
+  { name: "Mint", rgba: "rgba(152, 255, 152, 1)" },
+  { name: "Green", rgba: "rgba(0, 255, 0, 1)" },
+  { name: "Deep Green", rgba: "rgba(0, 100, 0, 1)" },
+];
 const App = () => {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -27,7 +46,8 @@ const App = () => {
     upload: null,
     specialInstructions: "",
   });
-
+  const [selectedColor1, setSelectedColor1] = useState(COLORS[0]);
+  const [selectedColor, setSelectedColor] = useState(COLORS[0].rgba);
   const [isOn, setIsOn] = useState(true); // On/Off state
   const [position, setPosition] = useState({ x: 100, y: 100 }); // Initial position of text
   const [imagePosition, setImagePosition] = useState({ x: 150, y: 150 }); // Initial position of image
@@ -611,7 +631,30 @@ const App = () => {
       },
     ],
   };
+    const generateTextShadow = (color) => {
+    const color1 = color; // Inner base color
+    const color2 = color.replace(
+      /(\d+)\)/,
+      (_, num) => `${Math.min(255, parseInt(num) + 27)})` // Slightly brighter color for the glow
+    );
 
+    return `
+          ${color1} 0px 0px 2px, 
+          ${color1} 0px 0px 5px, 
+          ${color1} 0px 0px 10px, 
+          ${color2} 0px 0px 20px, 
+          ${color2} 0px 0px 30px, 
+          ${color2} 0px 0px 40px, 
+          ${color2} 0px 0px 55px, 
+          ${color2} 0px 0px 65px, 
+          ${color2} 0px 0px 75px, 
+          ${color2} 0px 0px 95px, 
+          ${color2} 0px 0px 120px
+      `;
+  };
+  const handleColorClick = (color) => {
+    setSelectedColor(color.colorCode); // Set text color manually
+  };
   return (
     <>
       <section className="">
@@ -665,6 +708,31 @@ const App = () => {
                     <p
                       className="cusoum-txt"
                       style={{
+                        fontFamily: selectedFont,
+                        color: isOn ? selectedColor : "white",
+                        textShadow: isOn
+                          ? generateTextShadow(selectedColor)
+                          : "none",
+                        cursor: "move",
+                        fontSize: selectedSize,
+                        textAlign: "center",
+                        whiteSpace: "pre-wrap", // This ensures text wraps properly
+                        margin: 0,
+                        padding: 10,
+                      }}
+                      onMouseDown={handleMouseDown}
+                    >
+                      {inputValue
+                        ? inputValue.split("\n").map((line, index) => (
+                            <React.Fragment key={index}>
+                              {line} <br />
+                            </React.Fragment>
+                          ))
+                        : "Hi"}
+                    </p>
+                    {/* <p
+                      className="cusoum-txt"
+                      style={{
                         color: isOn ? selectedColor1.rgba : "white",
                         fontFamily: selectedFont, // ✅ Add this line
                         textShadow: isOn
@@ -680,7 +748,7 @@ const App = () => {
                             </React.Fragment>
                           ))
                         : "Hi"}
-                    </p>
+                    </p> */}
                   </div>
 
                   {/* Render the selected image next to the text */}
